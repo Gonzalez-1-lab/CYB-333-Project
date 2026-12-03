@@ -10,11 +10,11 @@ You need Python 3.9 or newer and an internet connection for the live download. T
 
 ## Setup and usage
 
-Clone the repository, open Anaconda Prompt, and move into the kev_watch folder.
+Clone the repository (https://github.com/Gonzalez-1-lab/CYB-333-Project), open Anaconda Prompt, and move into the folder that contains kev_watch.py.
 
 ```
 conda activate secauto
-cd path\to\cyb333-security-automation\kev_watch
+cd path\to\CYB-333-Project
 ```
 
 To try it without internet, run it on the included sample catalog.
@@ -53,11 +53,11 @@ SRV-WEB01,Apache,Log4j2,2.14.1
 
 ## Running it every day
 
-Open run_kev_watch.bat and make sure the path to python.exe matches your secauto environment, then create the scheduled task from Command Prompt.
+Open run_kev_watch.bat and make sure the PYTHON_EXE line points to the python.exe on your computer (you can find it with python -c "import sys; print(sys.executable)"), then run setup_task.bat once from Command Prompt or PowerShell inside the kev_watch folder (in PowerShell type .\setup_task.bat). It creates a Task Scheduler job named KEV Watch Daily that runs at 8:00 AM.
 
 ```
-schtasks /create /tn "KEV Watch Daily" /tr "C:\path\to\kev_watch\run_kev_watch.bat" /sc daily /st 08:00
-schtasks /run /tn "KEV Watch Daily"
+setup_task.bat
+schtasks /Run /TN "KEV Watch Daily"
 ```
 
 The second command starts the task right away so you can check that the log file and reports were created.
@@ -70,13 +70,19 @@ The unit tests cover name matching, due date status, file loading, download erro
 python -m unittest discover tests
 ```
 
+If you keep test_kev_watch.py in the same folder as kev_watch.py instead of a tests folder, run this.
+
+```
+python -m unittest test_kev_watch
+```
+
 ## Limitations
 
 The KEV catalog does not list affected versions, so a match means the product has a known exploited vulnerability and not that your exact version is affected. Check the version against the vendor advisory before acting on a result. Product names that CISA writes very differently from the inventory can be missed, and the ALIASES dictionary in kev_watch.py can be extended for those. The CSV report adds an apostrophe in front of cells that start with a formula character, but OWASP says this is not fully reliable if the file is saved and reopened in Excel, so open the reports to read them and do not edit and resave them.
 
 ## Files
 
-kev_watch.py is the main program, inventory.csv is a sample inventory, sample_data/sample_kev.json is a small simplified catalog for offline testing and is not the real catalog, tests/test_kev_watch.py holds the unit tests, and run_kev_watch.bat is what Task Scheduler runs.
+kev_watch.py is the main program, inventory.csv is a sample inventory, sample_data/sample_kev.json is a small simplified catalog for offline testing and is not the real catalog, tests/test_kev_watch.py holds the unit tests, run_kev_watch.bat is what Task Scheduler runs, and setup_task.bat creates the scheduled task.
 
 ## Author
 
