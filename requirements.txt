@@ -1,0 +1,2 @@
+# KEV Watch uses only the Python standard library.
+# Python 3.9 or newer is all that is needed, so there is nothing to pip install.

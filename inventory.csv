@@ -1,0 +1,9 @@
+hostname,vendor,product,version
+WS-001,Microsoft,Windows,10 22H2
+WS-002,Google,Chrome,118.0
+SRV-WEB01,Apache,Log4j2,2.14.1
+SRV-MAIL01,Microsoft,Exchange Server,2019 CU11
+SRV-APP01,VMware,Spring Framework,5.3.17
+SRV-FILE01,Progress,MOVEit Transfer,2023.0.1
+LAP-007,Mozilla,Firefox,115.0
+LAP-008,Zoom,Zoom Client,5.15

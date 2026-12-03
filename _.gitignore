@@ -1,0 +1,6 @@
+# generated files, not part of the source code
+data/
+reports/
+logs/
+__pycache__/
+*.pyc
