@@ -1,12 +1,12 @@
 # KEV Watch
 
-KEV Watch is a Python script I wrote for CYB333 Security Automation. It checks a list of installed software against the CISA Known Exploited Vulnerabilities (KEV) catalog, which lists vulnerabilities that attackers are already using, and then writes a CSV report and an HTML report so the most urgent fixes are easy to see. It also keeps a log of every run and can be scheduled to run each day on Windows.
+KEV Watch is a Python script written for CYB333 Security Automation. It checks a list of installed software against the CISA Known Exploited Vulnerabilities (KEV) catalog, which lists vulnerabilities that attackers are already using, and then writes a CSV report and an HTML report so the most urgent fixes are easy to see. It also keeps a log of every run and can be scheduled to run each day on Windows.
 
 The tool downloads the catalog as JSON, reads your inventory from a CSV file, and matches the two by vendor and product name. Each match shows the CVE, the vulnerability name, the action CISA requires, the due date, whether that date has passed, and whether the vulnerability is known to be used in ransomware attacks. Results are sorted with the earliest due date first. If the download fails the script retries three times and then falls back to the last saved copy of the catalog.
 
 ## Requirements
 
-You need Python 3.9 or newer and an internet connection for the live download. The script only uses the Python standard library, so there is nothing to install with pip. No API key is needed because the catalog is public. I developed it in an Anaconda environment named secauto on Windows.
+You need Python 3.9 or newer and an internet connection for the live download. The script only uses the Python standard library, so there is nothing to install with pip. No API key is needed because the catalog is public. It was developed in an Anaconda environment named secauto on Windows.
 
 ## Setup and usage
 
@@ -53,7 +53,7 @@ SRV-WEB01,Apache,Log4j2,2.14.1
 
 ## Running it every day
 
-Open run_kev_watch.bat and make sure the PYTHON_EXE line points to the python.exe on your computer (you can find it with python -c "import sys; print(sys.executable)"), then run setup_task.bat once from Command Prompt or PowerShell inside the kev_watch folder (in PowerShell type .\setup_task.bat). It creates a Task Scheduler job named KEV Watch Daily that runs at 8:00 AM.
+Open run_kev_watch.bat and make sure the PYTHON_EXE line points to the python.exe on your computer (you can find it with python -c "import sys; print(sys.executable)"), then run setup_task.bat once from Command Prompt or PowerShell inside the project folder (in PowerShell type .\setup_task.bat). It creates a Task Scheduler job named KEV Watch Daily that runs at 8:00 AM.
 
 ```
 setup_task.bat
