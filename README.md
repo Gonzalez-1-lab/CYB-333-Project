@@ -20,7 +20,7 @@ cd path\to\CYB-333-Project
 To try it without internet, run it on the included sample catalog.
 
 ```
-python kev_watch.py --catalog-file sample_data/sample_kev.json
+python kev_watch.py --catalog-file sample_kev.json
 ```
 
 To run it with the real catalog and the sample inventory, use the plain command.
@@ -64,17 +64,13 @@ The second command starts the task right away so you can check that the log file
 
 ## Tests
 
-The unit tests cover name matching, due date status, file loading, download errors, and the report output, and they run without internet.
-
-```
-python -m unittest discover tests
-```
-
-If you keep test_kev_watch.py in the same folder as kev_watch.py instead of a tests folder, run this.
+The unit tests cover name matching, due date status, file loading, download errors, and the report output, and they run without internet. Run them from the same folder as kev_watch.py.
 
 ```
 python -m unittest test_kev_watch
 ```
+
+You should see Ran 24 tests followed by OK.
 
 ## Limitations
 
@@ -82,7 +78,7 @@ The KEV catalog does not list affected versions, so a match means the product ha
 
 ## Files
 
-kev_watch.py is the main program, inventory.csv is a sample inventory, sample_data/sample_kev.json is a small simplified catalog for offline testing and is not the real catalog, tests/test_kev_watch.py holds the unit tests, run_kev_watch.bat is what Task Scheduler runs, and setup_task.bat creates the scheduled task.
+kev_watch.py is the main program, inventory.csv is a sample inventory, sample_kev.json is a small simplified catalog for offline testing and is not the real catalog, test_kev_watch.py holds the unit tests, run_kev_watch.bat is what Task Scheduler runs, and setup_task.bat creates the scheduled task.
 
 ## Author
 
